@@ -16,18 +16,18 @@
       '<path d="M100 27 C78 27 58 38 50 58 C62 70 82 66 90 54 C96 44 104 36 100 27 Z" fill="#1d2420"/>' +
       '<path d="M158 82 C150 70 132 70 126 82 C120 96 128 112 146 114 C154 110 160 100 158 82 Z" fill="#1d2420"/>' +
       // eyes
-      '<g class="cow-eye" data-cx="71" data-cy="92"><circle cx="71" cy="92" r="27" fill="#fff" stroke="#1d2420" stroke-width="3"/>' +
-        '<g class="cow-look"><circle cx="71" cy="92" r="16" fill="#1d2420"/><circle cx="77" cy="86" r="6" fill="#fff"/><circle cx="66" cy="98" r="2.6" fill="#fff"/></g></g>' +
-      '<g class="cow-eye" data-cx="129" data-cy="92"><circle cx="129" cy="92" r="27" fill="#fff" stroke="#1d2420" stroke-width="3"/>' +
-        '<g class="cow-look"><circle cx="129" cy="92" r="16" fill="#1d2420"/><circle cx="135" cy="86" r="6" fill="#fff"/><circle cx="124" cy="98" r="2.6" fill="#fff"/></g></g>' +
+      '<g class="cow-eye" data-cx="74" data-cy="88"><circle cx="74" cy="88" r="23" fill="#fff" stroke="#1d2420" stroke-width="3"/>' +
+        '<g class="cow-look"><circle cx="74" cy="88" r="14" fill="#1d2420"/><circle cx="79" cy="83" r="5.5" fill="#fff"/><circle cx="70" cy="93" r="2.3" fill="#fff"/></g></g>' +
+      '<g class="cow-eye" data-cx="126" data-cy="88"><circle cx="126" cy="88" r="23" fill="#fff" stroke="#1d2420" stroke-width="3"/>' +
+        '<g class="cow-look"><circle cx="126" cy="88" r="14" fill="#1d2420"/><circle cx="131" cy="83" r="5.5" fill="#fff"/><circle cx="122" cy="93" r="2.3" fill="#fff"/></g></g>' +
       // cheeks
       '<ellipse cx="44" cy="124" rx="10" ry="6" fill="#f5a3a3" opacity=".8"/>' +
       '<ellipse cx="156" cy="124" rx="10" ry="6" fill="#f5a3a3" opacity=".8"/>' +
       // muzzle
-      '<ellipse cx="100" cy="146" rx="44" ry="27" fill="#f5b8b8" stroke="#1d2420" stroke-width="3"/>' +
-      '<ellipse cx="85" cy="144" rx="5.5" ry="7.5" fill="#c97b7b"/>' +
-      '<ellipse cx="115" cy="144" rx="5.5" ry="7.5" fill="#c97b7b"/>' +
-      '<path d="M92 162 Q100 167 108 162" fill="none" stroke="#c97b7b" stroke-width="3" stroke-linecap="round"/>' +
+      '<ellipse cx="100" cy="148" rx="56" ry="34" fill="#f5b8b8" stroke="#1d2420" stroke-width="3"/>' +
+      '<ellipse cx="81" cy="145" rx="7.5" ry="10" fill="#c97b7b"/>' +
+      '<ellipse cx="119" cy="145" rx="7.5" ry="10" fill="#c97b7b"/>' +
+      '<path d="M88 167 Q100 175 112 167" fill="none" stroke="#c97b7b" stroke-width="3" stroke-linecap="round"/>' +
     '</svg>' +
     '<span class="cow-bubble" aria-hidden="true">Muh!</span>';
 
@@ -47,7 +47,7 @@
     });
 
     var target = null, frame = 0;
-    var MAX = 8; // how far a pupil may move inside the eye (SVG units)
+    var MAX = 7; // how far a pupil may move inside the eye (SVG units)
 
     function look() {
       frame = 0;
