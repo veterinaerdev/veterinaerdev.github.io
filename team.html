@@ -50,24 +50,21 @@
         <div class="team-group">
           <h2>Tierärzte</h2>
           <div class="team">
-          <div class="member">
+          <button class="member member-button" type="button" data-dialog="m-gressler" aria-haspopup="dialog">
             <img src="images/Greszler-M-01C.png" width="362" height="362" alt="M. Greßler">
-            <h3>M. Greßler</h3>
-            <p class="role">Tierarzt</p>
-            <p class="focus">Rinder, Schafe, Pferde</p>
-          </div>
-          <div class="member">
+            <span class="member-name">M. Greßler</span>
+            <span class="role">Tierarzt</span>
+          </button>
+          <button class="member member-button" type="button" data-dialog="d-rebentisch" aria-haspopup="dialog">
             <img src="images/pixabay-1274361.png" width="362" height="362" alt="Platzhalterbild">
-            <h3>D. Rebentisch</h3>
-            <p class="role">Tierärztin</p>
-            <p class="focus">Rinder, Pferde, Kleintiere</p>
-          </div>
-          <div class="member">
+            <span class="member-name">D. Rebentisch</span>
+            <span class="role">Tierärztin</span>
+          </button>
+          <button class="member member-button" type="button" data-dialog="o-westphal" aria-haspopup="dialog">
             <img src="images/Westphal-O-002A.png" width="362" height="362" alt="O. Westphal">
-            <h3>O. Westphal</h3>
-            <p class="role">Tierarzt</p>
-            <p class="focus">Rinder, Kleintiere, Schweine</p>
-          </div>
+            <span class="member-name">O. Westphal</span>
+            <span class="role">Tierarzt</span>
+          </button>
           </div>
         </div>
         <div class="team-group">
@@ -87,6 +84,39 @@
         </div>
       </div>
     </section>
+
+    <dialog class="member-dialog" id="m-gressler" aria-labelledby="m-gressler-name">
+      <img src="images/Greszler-M-02.jpg" width="810" height="1080" alt="M. Greßler mit einem Ferkel auf dem Arm">
+      <div class="member-dialog-body">
+        <h2 id="m-gressler-name" tabindex="-1" autofocus>M. Greßler</h2>
+        <p class="role">Tierarzt</p>
+        <p class="focus-label">Schwerpunkte</p>
+        <p class="focus">Rinder, Schafe, Pferde</p>
+      </div>
+      <form method="dialog"><button class="dialog-close" aria-label="Schließen">×</button></form>
+    </dialog>
+
+    <dialog class="member-dialog" id="d-rebentisch" aria-labelledby="d-rebentisch-name">
+      <img src="images/pixabay-1274361.png" width="362" height="362" alt="Platzhalterbild">
+      <div class="member-dialog-body">
+        <h2 id="d-rebentisch-name" tabindex="-1" autofocus>D. Rebentisch</h2>
+        <p class="role">Tierärztin</p>
+        <p class="focus-label">Schwerpunkte</p>
+        <p class="focus">Rinder, Pferde, Kleintiere</p>
+      </div>
+      <form method="dialog"><button class="dialog-close" aria-label="Schließen">×</button></form>
+    </dialog>
+
+    <dialog class="member-dialog" id="o-westphal" aria-labelledby="o-westphal-name">
+      <img src="images/Westphal-O-002A.png" width="362" height="362" alt="O. Westphal">
+      <div class="member-dialog-body">
+        <h2 id="o-westphal-name" tabindex="-1" autofocus>O. Westphal</h2>
+        <p class="role">Tierarzt</p>
+        <p class="focus-label">Schwerpunkte</p>
+        <p class="focus">Rinder, Kleintiere, Schweine</p>
+      </div>
+      <form method="dialog"><button class="dialog-close" aria-label="Schließen">×</button></form>
+    </dialog>
   </main>
 
   <footer class="footer">

@@ -8,3 +8,14 @@ document.addEventListener('DOMContentLoaded', function () {
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 });
+
+// Team member popups (native <dialog>)
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-dialog]').forEach(function (btn) {
+    var dialog = document.getElementById(btn.getAttribute('data-dialog'));
+    if (!dialog || !dialog.showModal) return;
+    btn.addEventListener('click', function () { dialog.showModal(); });
+    // close when clicking the dark backdrop
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  });
+});

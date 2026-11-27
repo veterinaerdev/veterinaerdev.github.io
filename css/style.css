@@ -139,6 +139,32 @@ address { font-style: normal; margin-bottom: .5em; }
 .member .role { margin: 0; color: var(--accent); font-weight: 600; font-size: .95rem; }
 .member .focus { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
 
+.member-button { all: unset; display: block; cursor: pointer; border-radius: var(--radius); }
+.member-button img { transition: transform .2s; }
+.member-button:hover img { transform: scale(1.04); }
+.member-button .member-name { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.2; color: var(--heading); }
+.member-button .role { display: block; }
+.member-button:hover .member-name { color: var(--accent); }
+.member-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.member-button .role::after { content: ' · Mehr'; color: var(--muted); font-weight: 400; }
+
+.member-dialog { padding: 0; border: 0; border-radius: var(--radius); width: min(760px, calc(100% - 32px)); max-height: calc(100% - 32px); box-shadow: 0 24px 64px rgba(0,0,0,.25); color: var(--text); }
+.member-dialog[open] { display: grid; grid-template-columns: 1fr 1fr; }
+.member-dialog::backdrop { background: rgba(18,24,21,.6); }
+.member-dialog > img { width: 100%; height: 100%; max-height: 80vh; object-fit: cover; }
+.member-dialog-body { padding: 40px 32px; align-self: center; }
+.member-dialog-body h2 { margin-bottom: 4px; }
+.member-dialog .role { margin: 0 0 24px; color: var(--accent); font-weight: 600; }
+.member-dialog .focus-label { margin: 0 0 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.member-dialog .focus { margin: 0; font-size: 1.1rem; }
+.dialog-close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--text); }
+.dialog-close:hover { background: #fff; color: var(--accent); }
+@media (max-width: 640px) {
+  .member-dialog[open] { grid-template-columns: 1fr; }
+  .member-dialog > img { max-height: 55vh; }
+  .member-dialog-body { padding: 24px; }
+}
+
 /* Contact */
 .contact-list { border-collapse: collapse; width: 100%; max-width: 460px; }
 .contact-list th, .contact-list td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -164,3 +190,4 @@ address { font-style: normal; margin-bottom: .5em; }
   .gallery { grid-template-columns: 1fr; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 }
+.member-dialog h2:focus { outline: none; }
