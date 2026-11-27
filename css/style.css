@@ -1,7 +1,8 @@
 /* Design tokens */
 :root {
-  --font-body: 'Inter', system-ui, sans-serif; --font-head: 'Inter', system-ui, sans-serif;
-  --head-weight: 600; --head-tracking: -0.02em;
+  --font-body: 'Inter', system-ui, sans-serif; --font-head: 'Fraunces', Georgia, serif;
+  --head-weight: 600; --head-tracking: -0.01em;
+  --red: #d80909; --red-dark: #b30707;
   --bg: #fff; --text: #1d2420; --heading: #121815; --muted: #5b6660;
   --accent: #2f6b4f; --accent-dark: #24543e; --on-accent: #fff;
   --soft: #f3f6f4; --card-bg: #fff; --line: #e2e8e4; --line-strong: #c9d2cd;
@@ -14,6 +15,8 @@
 /* Tierarztpraxis Malchin */
 @font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url('../fonts/inter-400.woff2') format('woff2'); }
 @font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url('../fonts/inter-600.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-weight: 600; font-display: swap; src: url('../fonts/fraunces-600.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-weight: 700; font-display: swap; src: url('../fonts/fraunces-700.woff2') format('woff2'); }
 
 *, *::before, *::after { box-sizing: border-box; }
 body {
@@ -90,7 +93,7 @@ p { margin: 0 0 1em; }
 address { font-style: normal; margin-bottom: .5em; }
 .maps-link { font-weight: 600; text-decoration: none; }
 .maps-link::after { content: ' ↗'; }
-.emergency { margin-top: 24px; padding: 16px 20px; background: var(--card-bg); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); }
+.emergency { margin-top: 24px; padding: 16px 20px; background: var(--card-bg); border-left: 4px solid var(--red); border-radius: var(--radius-sm); }
 .emergency strong { display: block; }
 
 /* Footer */
@@ -212,5 +215,83 @@ address { font-style: normal; margin-bottom: .5em; }
 .critter-bubble::after { content: ''; position: absolute; right: -9px; bottom: 6px; border: 8px solid transparent; border-left-color: var(--heading); border-right: 0; }
 .critter.talk .critter-bubble { animation: critter-talk 1.6s ease-out; }
 @keyframes critter-talk { 10%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
-@media (max-width: 860px) { .critter { width: 84px; right: 12px; bottom: 12px; } }
+@media (max-width: 860px) { .critter { width: 84px; right: 12px; bottom: 76px; } }
 @media (prefers-reduced-motion: reduce) { .critter, .critter-eye { transition: none; } .critter.talk .critter-ear-l, .critter.talk .critter-ear-r { animation: none; } }
+
+/* Open / closed badge */
+.open-status { display: inline-flex; align-items: flex-start; gap: 8px; font-weight: 600; font-size: .9rem; line-height: 1.35; }
+.open-status[hidden] { display: none; }
+.open-dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa39e; flex: none; margin-top: .35em; }
+.open-status[data-state="open"] .open-dot { background: #1f9d55; box-shadow: 0 0 0 0 rgba(31,157,85,.5); animation: open-pulse 2s infinite; }
+.open-status[data-state="closed"] .open-dot { background: var(--red); }
+@keyframes open-pulse { 70% { box-shadow: 0 0 0 7px rgba(31,157,85,0); } 100% { box-shadow: 0 0 0 0 rgba(31,157,85,0); } }
+.topbar .open-status { font-size: inherit; margin-right: 16px; }
+.topbar .open-status[data-state="open"] .open-dot { background: #6ee7a0; }
+.topbar .open-status[data-state="closed"] .open-dot { background: #ff9b9b; }
+
+/* Bento grid (home) */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(170px, auto);
+  gap: 16px;
+  grid-template-areas:
+    "gross gross klein hours"
+    "gross gross klein hours"
+    "team  team  fleisch emergency"
+    "team  team  fleisch contact";
+}
+.tile { position: relative; border-radius: 18px; overflow: hidden; padding: 24px; background: var(--soft); color: inherit; text-decoration: none; display: flex; flex-direction: column; }
+.tile h3 { margin-bottom: .35em; }
+.tile p, .tile h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+.tile-gross { grid-area: gross; } .tile-klein { grid-area: klein; } .tile-hours { grid-area: hours; }
+.tile-team { grid-area: team; } .tile-fleisch { grid-area: fleisch; } .tile-emergency { grid-area: emergency; } .tile-contact { grid-area: contact; }
+
+.tile-photo { justify-content: flex-end; color: #fff; min-height: 240px; }
+.tile-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.tile-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,16,13,.9) 0%, rgba(10,16,13,.62) 38%, rgba(10,16,13,.12) 72%, rgba(10,16,13,0) 100%); }
+.tile-photo .tile-body { position: relative; z-index: 1; }
+.tile-photo h3 { color: #fff; font-size: 1.5rem; }
+.tile-gross h3 { font-size: 2rem; }
+.tile-photo p { margin: 0 0 .6em; color: rgba(255,255,255,.85); max-width: 32em; }
+.tile-photo .more { color: #fff; }
+.tile-photo:hover img { transform: scale(1.05); }
+
+.tile-hours { background: var(--soft); }
+.tile-hours .open-status { margin-bottom: 12px; }
+.tile-hours .hours th, .tile-hours .hours td { padding: 7px 0; font-size: .95rem; }
+.tile-hours .note { margin: 12px 0 0; font-size: .85rem; }
+
+.tile-emergency { background: #fdf0f0; color: var(--red-dark); border: 1px solid #f5d0d0; justify-content: space-between; transition: border-color .15s, background .15s; }
+.tile-emergency:hover { background: #fbe6e6; border-color: var(--red); }
+.tile-kicker { font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; opacity: .9; }
+.tile-big { font-family: var(--font-head); font-size: 1.7rem; font-weight: 700; line-height: 1.15; margin: 8px 0; color: var(--red); }
+.tile-emergency .more { color: var(--red-dark); margin-top: 8px; }
+
+.tile-contact { background: var(--heading); color: #dfe6e2; }
+.tile-contact h3 { color: #fff; }
+.tile-contact address { margin-bottom: .4em; }
+.tile-contact p { margin: 0 0 .6em; }
+.tile-contact a { color: #fff; text-decoration: none; }
+.tile-contact .maps-link { margin-top: auto; }
+
+@media (max-width: 1000px) {
+  .bento { grid-template-columns: 1fr 1fr; grid-template-areas: "gross gross" "klein hours" "team team" "fleisch emergency" "fleisch contact"; }
+}
+@media (max-width: 600px) {
+  .bento { grid-template-columns: 1fr; grid-template-areas: "gross" "hours" "klein" "emergency" "team" "fleisch" "contact"; }
+  .tile-gross h3 { font-size: 1.6rem; }
+  .tile-photo { min-height: 300px; }
+}
+
+/* Mobile action bar */
+.action-bar { display: none; }
+@media (max-width: 860px) {
+  body { padding-bottom: 64px; }
+  .action-bar { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0,0,0,.06); padding-bottom: env(safe-area-inset-bottom); }
+  .action-bar a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px; font-size: .78rem; font-weight: 600; color: var(--text); text-decoration: none; }
+  .action-bar a svg { color: var(--accent); }
+  .action-bar .action-emergency { color: var(--red-dark); }
+  .action-bar .action-emergency svg { color: var(--red); }
+}
+
